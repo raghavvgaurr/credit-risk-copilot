@@ -22,7 +22,7 @@ Profit uses assumed economics (12% margin on a repaid loan, 60% loss given defau
 
 ### Thin-file ablation: where does the signal come from?
 
-14.5% of applicants have no credit bureau record. Validation AUC by feature set (`experiments/thin_file_ablation.py`):
+14.3% of applicants have no credit bureau record. Validation AUC by feature set (`experiments/thin_file_ablation.py`):
 
 | Feature set | All | Thin file | Has history |
 |---|---|---|---|
