@@ -136,3 +136,16 @@ def test_external_score_value_is_hidden_but_reason_kept():
 
 def test_judge_garbage_reply_is_not_treated_as_pass():
     assert judge_check("letter", {}, lambda *a: "looks fine to me", "m")
+
+
+def test_occupation_becomes_one_neutral_line_without_value():
+    d = decision()
+    d["reasons"]["risk_up"] += [
+        {"feature": "OCCUPATION_TYPE", "label": "occupation", "value": "Drivers", "impact": 0.3},
+        {"feature": "ORGANIZATION_TYPE", "label": "employer type", "value": "Self-employed", "impact": 0.2},
+    ]
+    facts = letter_facts(d)
+    text = str(facts)
+    assert "Drivers" not in text and "Self-employed" not in text
+    profile = [r for r in facts["main_reasons"] if r["reason"] == "general employment and income profile"]
+    assert profile == [{"reason": "general employment and income profile", "value": None}]

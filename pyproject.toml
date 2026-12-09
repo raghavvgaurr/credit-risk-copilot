@@ -21,6 +21,7 @@ dependencies = [
 [project.optional-dependencies]
 llm = ["langchain-groq"]
 dev = ["pytest", "httpx"]
+app = ["streamlit"]
 
 [build-system]
 requires = ["setuptools>=68"]

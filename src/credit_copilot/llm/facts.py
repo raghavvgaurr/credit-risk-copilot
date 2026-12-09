@@ -20,16 +20,35 @@ PROTECTED_FEATURES = PROTECTED_FEATURES | NOT_FOR_LETTERS
 # nothing to an applicant.
 HIDE_VALUE_PREFIXES = ("EXT_SOURCE", "CREDIT_TERM")
 
+# Who you are rather than what you did. "Rejected because you are a driver" is legal but reads
+# like a judgement on the person, and they can not change it. The model still uses these;
+# the letter folds them into one neutral line with no value.
+PROFILE_FEATURES = {
+    "OCCUPATION_TYPE", "ORGANIZATION_TYPE", "NAME_INCOME_TYPE", "NAME_EDUCATION_TYPE",
+    "NAME_HOUSING_TYPE", "REGION_RATING_CLIENT", "REGION_RATING_CLIENT_W_CITY",
+    "REGION_POPULATION_RELATIVE",
+}
+PROFILE_REASON = "general employment and income profile"
+
+
+def letter_reason(r: dict) -> dict:
+    if r["feature"] in PROFILE_FEATURES:
+        return {"reason": PROFILE_REASON, "value": None}
+    hide = r["feature"].startswith(HIDE_VALUE_PREFIXES)
+    return {"reason": r["label"], "value": None if hide else r["value"]}
+
 
 def letter_facts(decision: dict) -> dict:
     reasons = decision["reasons"]
     # A rejected applicant needs to hear what hurt; an approved one what helped.
     key = "risk_down" if decision["decision"] == "approve" else "risk_up"
-    shown = [
-        {"reason": r["label"], "value": None if r["feature"].startswith(HIDE_VALUE_PREFIXES) else r["value"]}
-        for r in reasons[key]
-        if r["feature"] not in PROTECTED_FEATURES
-    ]
+    shown = []
+    for r in reasons[key]:
+        if r["feature"] in PROTECTED_FEATURES:
+            continue
+        item = letter_reason(r)
+        if item not in shown:  # occupation + employer type should not become the same line twice
+            shown.append(item)
     return {
         "decision": decision["decision"],
         "loan_requested": decision.get("loan_requested"),

@@ -4,9 +4,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
-
 ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")  # explicit path, so it works no matter which folder streamlit/uvicorn starts in
+
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 ARTIFACTS_DIR = ROOT / "artifacts"

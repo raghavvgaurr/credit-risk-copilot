@@ -131,7 +131,7 @@ The first run's failures were mostly **the checker's fault, not the LLM's**: eve
 ```bash
 uv venv --python 3.12 .venv
 .venv\Scripts\activate
-uv pip install -e ".[dev,llm]"
+uv pip install -e ".[dev,llm,app]"
 copy .env.example .env               # add your GROQ_API_KEY for letters
 
 python -m credit_copilot.data.download        # needs the Kaggle token (below)
@@ -142,10 +142,13 @@ python -m experiments.thin_file_ablation      # reports/thin_file_ablation.csv
 python -m credit_copilot.decision.scorer --id 100002
 python -m credit_copilot.monitoring.drift --new new_applications.parquet
 uvicorn credit_copilot.api.app:app --reload   # http://127.0.0.1:8000/docs
+streamlit run app/streamlit_app.py            # testing page: pick an applicant, what-if on the loan, write the letter
 pytest -q
 ```
 
-**Kaggle token:** accept the competition rules, then Kaggle → Settings → *Create New Token*, and move the downloaded `kaggle.json` to `C:\Users\<you>\.kaggle\`.
+**Kaggle token:** accept the competition rules, then Kaggle → Settings → API → *Generate New Token*, and save the token text to `C:\Users\<you>\.kaggle\access_token` (or set `KAGGLE_API_TOKEN`).
+
+**Testing page** (`app/streamlit_app.py`): three tabs. *Real applicant* scores someone from the data (holdout ones are marked as unseen) and writes the letter in English or Hindi. *What if* keeps the same person and changes the loan amount, length and income. *Model* shows the holdout report.
 
 ## API
 

@@ -9,3 +9,4 @@ artifacts/*
 *.egg-info/
 reports/*.parquet
 logs/
+.claude/

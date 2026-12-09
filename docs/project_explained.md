@@ -156,7 +156,7 @@ Gender model ka input hi nahi hai, sirf check karne ke liye use kiya.
 1. **Selection bias / reject inference:** data mein sirf woh log hain jinko loan mila tha. Jinko pehle reject kiya gaya, unka outcome kabhi pata hi nahi chala.
 2. **Time column nahi hai:** isliye "out-of-time" test nahi ho saka. Asli bank mein pichhle saal pe train karke is saal pe test karte.
 3. **Profit assumptions:** 12% margin aur 60% loss maana hai, asli numbers bank dega.
-4. **OCCUPATION_TYPE** kabhi kabhi reject reason mein aata hai. Legal toh hai, par customer ko bura lag sakta hai. Aage isko letter mein soft karne ka plan hai.
+4. **OCCUPATION_TYPE** model ke reasons mein aata hai. Legal hai, par customer ko bura lagta. Isliye letter mein occupation, employer type, education jaise "kaun ho" wale factors ek neutral line ban jaate hain ("general employment and income profile"), bina value ke. Model inhe use karta rehta hai, aur officer ko poora reason dikhta hai.
 
 ---
 
@@ -172,8 +172,10 @@ Gender model ka input hi nahi hai, sirf check karne ke liye use kiya.
 
 ## 7. Aage kya
 
-- [ ] Tum frontend banao (API ready hai).
-- [ ] GitHub pe push karna hai: public ya private, ye tumhara faisla.
+- [x] Streamlit testing page: `streamlit run app/streamlit_app.py`
+- [x] GitHub pe public push
+- [ ] Asli frontend (API ready hai).
 - [ ] Loan officer ke liye RAG copilot: "is applicant jaise pichhle 10 cases dikhao".
 - [ ] Hindi template fallback (abhi fallback sirf English mein hai).
-- [ ] OCCUPATION wale reason ko letter mein soft karna.
+- [x] OCCUPATION wale reason ko letter mein soft karna.
+- [ ] Live demo deploy (Streamlit Cloud / HF Spaces).
