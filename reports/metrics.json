@@ -1,0 +1,28 @@
+{
+  "rows": {
+    "train": 246008,
+    "holdout": 61503
+  },
+  "default_rate_holdout": 0.0807,
+  "cv_auc_mean": 0.7882,
+  "baseline_holdout": {
+    "auc": 0.7425,
+    "gini": 0.485,
+    "ks": 0.3597,
+    "brier": 0.06866
+  },
+  "lgbm_holdout": {
+    "auc": 0.7904,
+    "gini": 0.5809,
+    "ks": 0.4364,
+    "brier": 0.06545
+  },
+  "lgbm_ece_holdout": 0.00223,
+  "threshold": 0.165,
+  "approval_rate_holdout": 0.8664,
+  "profit_holdout": {
+    "approve_everyone": 2413551959,
+    "baseline_same_threshold": 2626409845,
+    "lgbm": 2743998229
+  }
+}

@@ -1,0 +1,5 @@
+feature set,n_features,auc_all,auc_thin_file,auc_has_history
+application only,104,0.7173,0.7065,0.7171
+application + external scores,111,0.7637,0.7435,0.7656
+application + bureau + behaviour (no external scores),176,0.7632,0.7515,0.7636
+everything,183,0.7849,0.7767,0.7849
