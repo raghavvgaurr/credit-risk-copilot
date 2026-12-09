@@ -8,8 +8,17 @@ import re
 # Features the letter must never mention, even if they ever end up in the reasons.
 PROTECTED_FEATURES = {"CODE_GENDER", "NAME_FAMILY_STATUS", "CNT_CHILDREN"}
 
-# Reasons we name but whose raw value we do not show: 0-1 scores mean nothing to an applicant.
-HIDE_VALUE_PREFIXES = ("EXT_SOURCE",)
+# Not protected by law, but about other people (friends, family) and nothing the applicant
+# can act on. The model may use them; a letter blaming someone's friends reads badly.
+NOT_FOR_LETTERS = {
+    "DEF_30_CNT_SOCIAL_CIRCLE", "DEF_60_CNT_SOCIAL_CIRCLE",
+    "OBS_30_CNT_SOCIAL_CIRCLE", "OBS_60_CNT_SOCIAL_CIRCLE",
+}
+PROTECTED_FEATURES = PROTECTED_FEATURES | NOT_FOR_LETTERS
+
+# Reasons we name but whose raw value we do not show: 0-1 scores and ratios like 0.08 mean
+# nothing to an applicant.
+HIDE_VALUE_PREFIXES = ("EXT_SOURCE", "CREDIT_TERM")
 
 
 def letter_facts(decision: dict) -> dict:
